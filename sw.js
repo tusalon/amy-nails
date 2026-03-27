@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Salón Academia Doña Diva Rodríguez 
+// sw.js - Service Worker para Amy Nails
 
-const CACHE_NAME = 'salonyacademiado-adivarodr-guez-v1';
+const CACHE_NAME = 'amy-nails-v1';
 const urlsToCache = [
-  '/salonyacademiado-adivarodr-guez/',
-  '/salonyacademiado-adivarodr-guez/index.html',
-  '/salonyacademiado-adivarodr-guez/admin.html',
-  '/salonyacademiado-adivarodr-guez/admin-login.html',
-  '/salonyacademiado-adivarodr-guez/setup-wizard.html',
-  '/salonyacademiado-adivarodr-guez/editar-negocio.html',
-  '/salonyacademiado-adivarodr-guez/manifest.json',
-  '/salonyacademiado-adivarodr-guez/icons/icon-72x72.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-96x96.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-128x128.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-144x144.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-152x152.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-192x192.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-384x384.png',
-  '/salonyacademiado-adivarodr-guez/icons/icon-512x512.png'
+  '/amy-nails/',
+  '/amy-nails/index.html',
+  '/amy-nails/admin.html',
+  '/amy-nails/admin-login.html',
+  '/amy-nails/setup-wizard.html',
+  '/amy-nails/editar-negocio.html',
+  '/amy-nails/manifest.json',
+  '/amy-nails/icons/icon-72x72.png',
+  '/amy-nails/icons/icon-96x96.png',
+  '/amy-nails/icons/icon-128x128.png',
+  '/amy-nails/icons/icon-144x144.png',
+  '/amy-nails/icons/icon-152x152.png',
+  '/amy-nails/icons/icon-192x192.png',
+  '/amy-nails/icons/icon-384x384.png',
+  '/amy-nails/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/salonyacademiado-adivarodr-guez/icons/icon-192x192.png');
+            return caches.match('/amy-nails/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Salón Academia Doña Diva Rodríguez ');
+console.log('✅ Service Worker configurado para Amy Nails');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);
